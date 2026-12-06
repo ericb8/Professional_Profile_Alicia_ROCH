@@ -2,36 +2,98 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Lettre de motivation">
 
     <title>Lettre de motivation</title>
 
     <style>
-        html, body {
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
             margin: 0;
             padding: 0;
-            min-height: 100%;
-            background-color: #f5ead5;
+            background: #f4e7cb;
         }
 
         body {
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        main {
+            width: 100%;
             display: flex;
             justify-content: center;
         }
 
         .lettre {
             display: block;
+
+            /* Jamais plus large que l'écran */
             width: 100%;
+
+            /* Évite d'agrandir inutilement l'image sur PC */
             max-width: 1024px;
+
+            /* Conserve exactement les proportions du PNG */
             height: auto;
+
+            margin: 0 auto;
+        }
+
+        /*
+         * Sur ordinateur :
+         * une petite respiration autour de la lettre.
+         */
+        @media (min-width: 1100px) {
+
+            main {
+                padding: 24px;
+            }
+
+            .lettre {
+                box-shadow:
+                    0 8px 30px rgba(70, 35, 10, 0.15);
+            }
+        }
+
+        /*
+         * Sur smartphone :
+         * aucune marge inutile.
+         * La lettre profite de toute la largeur.
+         */
+        @media (max-width: 600px) {
+
+            main {
+                padding: 0;
+            }
+
+            .lettre {
+                width: 100%;
+                max-width: none;
+                box-shadow: none;
+            }
         }
     </style>
 </head>
 
 <body>
-    <img
-        class="lettre"
-        src="lettre_de_motivation.png"
-        alt="Lettre de motivation">
+
+    <main>
+        <img
+            class="lettre"
+            src="lettre_de_motivation.png"
+            alt="Lettre de motivation">
+    </main>
+
 </body>
 </html>
